@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.mercury.dataware.mapper.UserProjectLpLatestMapper">
+
+    <!-- 通用查询映射结果 -->
+    <resultMap id="BaseResultMap" type="com.huobi.mercury.dataware.model.po.UserProjectLpLatest">
+        <id column="f_id" property="id" />
+        <result column="f_user_addr" property="userAddr" />
+        <result column="f_chain" property="chain" />
+        <result column="f_project_code" property="projectCode" />
+        <result column="f_pool_address" property="poolAddress" />
+        <result column="f_lp_amount" property="lpAmount" />
+        <result column="f_pool_name" property="poolName" />
+        <result column="f_token0_amount" property="token0Amount" />
+        <result column="f_token0_symbol" property="token0Symbol" />
+        <result column="f_token0_price" property="token0Price" />
+        <result column="f_token1_amount" property="token1Amount" />
+        <result column="f_token1_symbol" property="token1Symbol" />
+        <result column="f_token1_price" property="token1Price" />
+        <result column="f_pending_reward" property="pendingReward" />
+        <result column="f_claimed_reward" property="claimedReward" />
+        <result column="f_reward_symbol" property="rewardSymbol" />
+        <result column="f_reward_price" property="rewardPrice" />
+        <result column="f_trading_fee0" property="tradingFee0" />
+        <result column="f_trading_fee1" property="tradingFee1" />
+        <result column="f_impermanent_loss0" property="impermanentLoss0" />
+        <result column="f_impermanent_loss1" property="impermanentLoss1" />
+        <result column="f_data_time" property="dataTime" />
+        <result column="f_synchro_time" property="synchroTime" />
+        <result column="f_create_time" property="createTime" />
+        <result column="f_modified_time" property="modifiedTime" />
+        <result column="f_token_info" property="tokenInfo" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler" />
+        <result column="f_pending_reward_info" property="pendingRewardInfo" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler" />
+        <result column="f_claimed_reward_info" property="claimedRewardInfo" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result column="f_trading_fee_info" property="tradingFeeInfo" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result column="f_impermanent_loss_info" property="impermanentLossInfo" typeHandler="com.baomidou.mybatisplus.extension.handlers.JacksonTypeHandler"/>
+        <result column="f_source" property="source" />
+
+    </resultMap>
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id, f_user_addr, f_chain, f_project_code, f_pool_address, f_lp_amount, f_pool_name, f_token0_amount, f_token0_symbol, f_token0_price, f_token1_amount, f_token1_symbol, f_token1_price, f_pending_reward, f_claimed_reward, f_reward_symbol, f_reward_price, f_trading_fee0, f_trading_fee1, f_impermanent_loss0, f_impermanent_loss1, f_data_time, f_synchro_time, f_create_time, f_modified_time, f_token_info, f_pending_reward_info, f_claimed_reward_info, f_trading_fee_info, f_impermanent_loss_info, f_source
+    </sql>
+
+</mapper>

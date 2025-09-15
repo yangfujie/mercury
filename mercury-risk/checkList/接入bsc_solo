@@ -1,0 +1,7 @@
+INSERT INTO t_pool_project (f_chain,f_project_code,f_project_name,f_pool_address,f_pool_name,f_token_address,f_type,f_pid,f_is_delete,f_creator,f_creator_name,f_created_time,f_modifier,f_modifier_name,f_modified_time) VALUES
+	 ('bsc','bsc_solo','SOLO.TOP','0x7033a512639119c759a51b250bfa461ae100894b','btcb','0x7130d2a12b9bcbfae4f2634d864a1ee1ce3ead9c','VAULT',3,0,0,'','2022-05-17 10:45:00',0,'','2022-05-17 10:47:47'),
+	 ('bsc','bsc_solo','SOLO.TOP','0x7033a512639119c759a51b250bfa461ae100894b','usdt','0x55d398326f99059ff775485246999027b3197955','VAULT',7,0,0,'','2022-05-17 10:47:47',0,'','2022-05-17 10:47:47');
+
+
+## apollo
+     bsc_solo: "stake,unstake"

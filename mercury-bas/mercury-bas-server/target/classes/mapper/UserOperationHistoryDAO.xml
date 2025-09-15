@@ -1,0 +1,443 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.mercury.bas.persistence.dao.UserOperationHistoryDAO">
+    <resultMap id="BaseResultMap" type="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntity">
+        <id column="f_id" jdbcType="BIGINT" property="id"/>
+        <result column="f_hash" jdbcType="VARCHAR" property="hash"/>
+        <result column="f_user_addr" jdbcType="VARCHAR" property="userAddr"/>
+        <result column="f_cate_id" jdbcType="VARCHAR" property="cateId"/>
+        <result column="f_chain" jdbcType="VARCHAR" property="chain"/>
+        <result column="f_debt_liquidated" jdbcType="VARCHAR" property="debtLiquidated"/>
+        <result column="f_other_addr" jdbcType="VARCHAR" property="otherAddr"/>
+        <result column="f_project_code" jdbcType="VARCHAR" property="projectCode"/>
+        <result column="f_receives" jdbcType="VARCHAR" property="receives"/>
+        <result column="f_sends" jdbcType="VARCHAR" property="sends"/>
+        <result column="f_time_at" jdbcType="BIGINT" property="timeAt"/>
+        <result column="f_token_approve" jdbcType="VARCHAR" property="tokenApprove"/>
+        <result column="f_tx" jdbcType="VARCHAR" property="tx"/>
+        <result column="f_status" jdbcType="INTEGER" property="status"/>
+        <result column="f_create_time" jdbcType="TIMESTAMP" property="createTime"/>
+        <result column="f_modifier" jdbcType="BIGINT" property="modifier"/>
+        <result column="f_modifier_name" jdbcType="VARCHAR" property="modifierName"/>
+        <result column="f_modified_time" jdbcType="TIMESTAMP" property="modifiedTime"/>
+    </resultMap>
+    <sql id="Example_Where_Clause">
+        <where>
+            <foreach collection="oredCriteria" item="criteria" separator="or">
+                <if test="criteria.valid">
+                    <trim prefix="(" prefixOverrides="and" suffix=")">
+                        <foreach collection="criteria.criteria" item="criterion">
+                            <choose>
+                                <when test="criterion.noValue">
+                                    and ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue">
+                                    and ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue">
+                                    and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue">
+                                    and ${criterion.condition}
+                                    <foreach close=")" collection="criterion.value" item="listItem" open="("
+                                             separator=",">
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+    <sql id="Update_By_Example_Where_Clause">
+        <where>
+            <foreach collection="example.oredCriteria" item="criteria" separator="or">
+                <if test="criteria.valid">
+                    <trim prefix="(" prefixOverrides="and" suffix=")">
+                        <foreach collection="criteria.criteria" item="criterion">
+                            <choose>
+                                <when test="criterion.noValue">
+                                    and ${criterion.condition}
+                                </when>
+                                <when test="criterion.singleValue">
+                                    and ${criterion.condition} #{criterion.value}
+                                </when>
+                                <when test="criterion.betweenValue">
+                                    and ${criterion.condition} #{criterion.value} and #{criterion.secondValue}
+                                </when>
+                                <when test="criterion.listValue">
+                                    and ${criterion.condition}
+                                    <foreach close=")" collection="criterion.value" item="listItem" open="("
+                                             separator=",">
+                                        #{listItem}
+                                    </foreach>
+                                </when>
+                            </choose>
+                        </foreach>
+                    </trim>
+                </if>
+            </foreach>
+        </where>
+    </sql>
+    <sql id="Base_Column_List">
+        f_id
+        , f_hash, f_user_addr, f_cate_id, f_chain, f_debt_liquidated, f_other_addr, f_project_code,
+    f_receives, f_sends, f_time_at, f_token_approve, f_tx, f_status, f_create_time, f_modifier,
+    f_modifier_name, f_modified_time
+    </sql>
+    <select id="selectByExample"
+            parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntityExample"
+            resultMap="BaseResultMap">
+        select
+        <if test="distinct">
+            distinct
+        </if>
+        <include refid="Base_Column_List"/>
+        from t_user_operation_history
+        <if test="_parameter != null">
+            <include refid="Example_Where_Clause"/>
+        </if>
+        <if test="orderByClause != null">
+            order by ${orderByClause}
+        </if>
+        <if test="limit != null">
+            <if test="offset != null">
+                limit ${offset}, ${limit}
+            </if>
+            <if test="offset == null">
+                limit ${limit}
+            </if>
+        </if>
+    </select>
+    <select id="selectByPrimaryKey" parameterType="java.lang.Long" resultMap="BaseResultMap">
+        select
+        <include refid="Base_Column_List"/>
+        from t_user_operation_history
+        where f_id = #{id,jdbcType=BIGINT}
+    </select>
+    <delete id="deleteByPrimaryKey" parameterType="java.lang.Long">
+        delete
+        from t_user_operation_history
+        where f_id = #{id,jdbcType=BIGINT}
+    </delete>
+    <delete id="deleteByExample"
+            parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntityExample">
+        delete from t_user_operation_history
+        <if test="_parameter != null">
+            <include refid="Example_Where_Clause"/>
+        </if>
+    </delete>
+    <insert id="insert" parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntity">
+        insert into t_user_operation_history (f_id, f_hash, f_user_addr,
+                                              f_cate_id, f_chain, f_debt_liquidated,
+                                              f_other_addr, f_project_code, f_receives,
+                                              f_sends, f_time_at, f_token_approve,
+                                              f_tx, f_status, f_create_time,
+                                              f_modifier, f_modifier_name, f_modified_time)
+        values (#{id,jdbcType=BIGINT}, #{hash,jdbcType=VARCHAR}, #{userAddr,jdbcType=VARCHAR},
+                #{cateId,jdbcType=VARCHAR}, #{chain,jdbcType=VARCHAR}, #{debtLiquidated,jdbcType=VARCHAR},
+                #{otherAddr,jdbcType=VARCHAR}, #{projectCode,jdbcType=VARCHAR}, #{receives,jdbcType=VARCHAR},
+                #{sends,jdbcType=VARCHAR}, #{timeAt,jdbcType=BIGINT}, #{tokenApprove,jdbcType=VARCHAR},
+                #{tx,jdbcType=VARCHAR}, #{status,jdbcType=INTEGER}, #{createTime,jdbcType=TIMESTAMP},
+                #{modifier,jdbcType=BIGINT}, #{modifierName,jdbcType=VARCHAR}, #{modifiedTime,jdbcType=TIMESTAMP})
+    </insert>
+    <insert id="insertSelective" parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntity">
+        insert into t_user_operation_history
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                f_id,
+            </if>
+            <if test="hash != null">
+                f_hash,
+            </if>
+            <if test="userAddr != null">
+                f_user_addr,
+            </if>
+            <if test="cateId != null">
+                f_cate_id,
+            </if>
+            <if test="chain != null">
+                f_chain,
+            </if>
+            <if test="debtLiquidated != null">
+                f_debt_liquidated,
+            </if>
+            <if test="otherAddr != null">
+                f_other_addr,
+            </if>
+            <if test="projectCode != null">
+                f_project_code,
+            </if>
+            <if test="receives != null">
+                f_receives,
+            </if>
+            <if test="sends != null">
+                f_sends,
+            </if>
+            <if test="timeAt != null">
+                f_time_at,
+            </if>
+            <if test="tokenApprove != null">
+                f_token_approve,
+            </if>
+            <if test="tx != null">
+                f_tx,
+            </if>
+            <if test="status != null">
+                f_status,
+            </if>
+            <if test="createTime != null">
+                f_create_time,
+            </if>
+            <if test="modifier != null">
+                f_modifier,
+            </if>
+            <if test="modifierName != null">
+                f_modifier_name,
+            </if>
+            <if test="modifiedTime != null">
+                f_modified_time,
+            </if>
+        </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="id != null">
+                #{id,jdbcType=BIGINT},
+            </if>
+            <if test="hash != null">
+                #{hash,jdbcType=VARCHAR},
+            </if>
+            <if test="userAddr != null">
+                #{userAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="cateId != null">
+                #{cateId,jdbcType=VARCHAR},
+            </if>
+            <if test="chain != null">
+                #{chain,jdbcType=VARCHAR},
+            </if>
+            <if test="debtLiquidated != null">
+                #{debtLiquidated,jdbcType=VARCHAR},
+            </if>
+            <if test="otherAddr != null">
+                #{otherAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="projectCode != null">
+                #{projectCode,jdbcType=VARCHAR},
+            </if>
+            <if test="receives != null">
+                #{receives,jdbcType=VARCHAR},
+            </if>
+            <if test="sends != null">
+                #{sends,jdbcType=VARCHAR},
+            </if>
+            <if test="timeAt != null">
+                #{timeAt,jdbcType=BIGINT},
+            </if>
+            <if test="tokenApprove != null">
+                #{tokenApprove,jdbcType=VARCHAR},
+            </if>
+            <if test="tx != null">
+                #{tx,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                #{status,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="modifier != null">
+                #{modifier,jdbcType=BIGINT},
+            </if>
+            <if test="modifierName != null">
+                #{modifierName,jdbcType=VARCHAR},
+            </if>
+            <if test="modifiedTime != null">
+                #{modifiedTime,jdbcType=TIMESTAMP},
+            </if>
+        </trim>
+    </insert>
+    <select id="countByExample"
+            parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntityExample"
+            resultType="java.lang.Long">
+        select count(*) from t_user_operation_history
+        <if test="_parameter != null">
+            <include refid="Example_Where_Clause"/>
+        </if>
+    </select>
+    <update id="updateByExampleSelective" parameterType="map">
+        update t_user_operation_history
+        <set>
+            <if test="record.id != null">
+                f_id = #{record.id,jdbcType=BIGINT},
+            </if>
+            <if test="record.hash != null">
+                f_hash = #{record.hash,jdbcType=VARCHAR},
+            </if>
+            <if test="record.userAddr != null">
+                f_user_addr = #{record.userAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="record.cateId != null">
+                f_cate_id = #{record.cateId,jdbcType=VARCHAR},
+            </if>
+            <if test="record.chain != null">
+                f_chain = #{record.chain,jdbcType=VARCHAR},
+            </if>
+            <if test="record.debtLiquidated != null">
+                f_debt_liquidated = #{record.debtLiquidated,jdbcType=VARCHAR},
+            </if>
+            <if test="record.otherAddr != null">
+                f_other_addr = #{record.otherAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="record.projectCode != null">
+                f_project_code = #{record.projectCode,jdbcType=VARCHAR},
+            </if>
+            <if test="record.receives != null">
+                f_receives = #{record.receives,jdbcType=VARCHAR},
+            </if>
+            <if test="record.sends != null">
+                f_sends = #{record.sends,jdbcType=VARCHAR},
+            </if>
+            <if test="record.timeAt != null">
+                f_time_at = #{record.timeAt,jdbcType=BIGINT},
+            </if>
+            <if test="record.tokenApprove != null">
+                f_token_approve = #{record.tokenApprove,jdbcType=VARCHAR},
+            </if>
+            <if test="record.tx != null">
+                f_tx = #{record.tx,jdbcType=VARCHAR},
+            </if>
+            <if test="record.status != null">
+                f_status = #{record.status,jdbcType=INTEGER},
+            </if>
+            <if test="record.createTime != null">
+                f_create_time = #{record.createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="record.modifier != null">
+                f_modifier = #{record.modifier,jdbcType=BIGINT},
+            </if>
+            <if test="record.modifierName != null">
+                f_modifier_name = #{record.modifierName,jdbcType=VARCHAR},
+            </if>
+            <if test="record.modifiedTime != null">
+                f_modified_time = #{record.modifiedTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        <if test="_parameter != null">
+            <include refid="Update_By_Example_Where_Clause"/>
+        </if>
+    </update>
+    <update id="updateByExample" parameterType="map">
+        update t_user_operation_history
+        set f_id = #{record.id,jdbcType=BIGINT},
+        f_hash = #{record.hash,jdbcType=VARCHAR},
+        f_user_addr = #{record.userAddr,jdbcType=VARCHAR},
+        f_cate_id = #{record.cateId,jdbcType=VARCHAR},
+        f_chain = #{record.chain,jdbcType=VARCHAR},
+        f_debt_liquidated = #{record.debtLiquidated,jdbcType=VARCHAR},
+        f_other_addr = #{record.otherAddr,jdbcType=VARCHAR},
+        f_project_code = #{record.projectCode,jdbcType=VARCHAR},
+        f_receives = #{record.receives,jdbcType=VARCHAR},
+        f_sends = #{record.sends,jdbcType=VARCHAR},
+        f_time_at = #{record.timeAt,jdbcType=BIGINT},
+        f_token_approve = #{record.tokenApprove,jdbcType=VARCHAR},
+        f_tx = #{record.tx,jdbcType=VARCHAR},
+        f_status = #{record.status,jdbcType=INTEGER},
+        f_create_time = #{record.createTime,jdbcType=TIMESTAMP},
+        f_modifier = #{record.modifier,jdbcType=BIGINT},
+        f_modifier_name = #{record.modifierName,jdbcType=VARCHAR},
+        f_modified_time = #{record.modifiedTime,jdbcType=TIMESTAMP}
+        <if test="_parameter != null">
+            <include refid="Update_By_Example_Where_Clause"/>
+        </if>
+    </update>
+    <update id="updateByPrimaryKeySelective"
+            parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntity">
+        update t_user_operation_history
+        <set>
+            <if test="hash != null">
+                f_hash = #{hash,jdbcType=VARCHAR},
+            </if>
+            <if test="userAddr != null">
+                f_user_addr = #{userAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="cateId != null">
+                f_cate_id = #{cateId,jdbcType=VARCHAR},
+            </if>
+            <if test="chain != null">
+                f_chain = #{chain,jdbcType=VARCHAR},
+            </if>
+            <if test="debtLiquidated != null">
+                f_debt_liquidated = #{debtLiquidated,jdbcType=VARCHAR},
+            </if>
+            <if test="otherAddr != null">
+                f_other_addr = #{otherAddr,jdbcType=VARCHAR},
+            </if>
+            <if test="projectCode != null">
+                f_project_code = #{projectCode,jdbcType=VARCHAR},
+            </if>
+            <if test="receives != null">
+                f_receives = #{receives,jdbcType=VARCHAR},
+            </if>
+            <if test="sends != null">
+                f_sends = #{sends,jdbcType=VARCHAR},
+            </if>
+            <if test="timeAt != null">
+                f_time_at = #{timeAt,jdbcType=BIGINT},
+            </if>
+            <if test="tokenApprove != null">
+                f_token_approve = #{tokenApprove,jdbcType=VARCHAR},
+            </if>
+            <if test="tx != null">
+                f_tx = #{tx,jdbcType=VARCHAR},
+            </if>
+            <if test="status != null">
+                f_status = #{status,jdbcType=INTEGER},
+            </if>
+            <if test="createTime != null">
+                f_create_time = #{createTime,jdbcType=TIMESTAMP},
+            </if>
+            <if test="modifier != null">
+                f_modifier = #{modifier,jdbcType=BIGINT},
+            </if>
+            <if test="modifierName != null">
+                f_modifier_name = #{modifierName,jdbcType=VARCHAR},
+            </if>
+            <if test="modifiedTime != null">
+                f_modified_time = #{modifiedTime,jdbcType=TIMESTAMP},
+            </if>
+        </set>
+        where f_id = #{id,jdbcType=BIGINT}
+    </update>
+    <update id="updateByPrimaryKey" parameterType="com.huobi.mercury.bas.persistence.entity.UserOperationHistoryEntity">
+        update t_user_operation_history
+        set f_hash            = #{hash,jdbcType=VARCHAR},
+            f_user_addr       = #{userAddr,jdbcType=VARCHAR},
+            f_cate_id         = #{cateId,jdbcType=VARCHAR},
+            f_chain           = #{chain,jdbcType=VARCHAR},
+            f_debt_liquidated = #{debtLiquidated,jdbcType=VARCHAR},
+            f_other_addr      = #{otherAddr,jdbcType=VARCHAR},
+            f_project_code    = #{projectCode,jdbcType=VARCHAR},
+            f_receives        = #{receives,jdbcType=VARCHAR},
+            f_sends           = #{sends,jdbcType=VARCHAR},
+            f_time_at         = #{timeAt,jdbcType=BIGINT},
+            f_token_approve   = #{tokenApprove,jdbcType=VARCHAR},
+            f_tx              = #{tx,jdbcType=VARCHAR},
+            f_status          = #{status,jdbcType=INTEGER},
+            f_create_time     = #{createTime,jdbcType=TIMESTAMP},
+            f_modifier        = #{modifier,jdbcType=BIGINT},
+            f_modifier_name   = #{modifierName,jdbcType=VARCHAR},
+            f_modified_time   = #{modifiedTime,jdbcType=TIMESTAMP}
+        where f_id = #{id,jdbcType=BIGINT}
+    </update>
+
+    <select id="selectMaxTimeAt" resultType="long">
+        select max(f_time_at)
+        from t_user_operation_history
+        where f_user_addr = #{userAddr,jdbcType=VARCHAR}
+          and f_project_code = #{projectCode,jdbcType=VARCHAR}
+          and f_chain = #{chain,jdbcType=VARCHAR}
+          and f_cate_id = #{cateId,jdbcType=VARCHAR}
+    </select>
+</mapper>

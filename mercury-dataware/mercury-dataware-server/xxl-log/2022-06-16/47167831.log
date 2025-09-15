@@ -1,0 +1,4 @@
+2022-06-16 18:11:49 [com.xxl.job.core.thread.JobThread#run]-[130]-[Thread-6] <br>----------- xxl-job job execute start -----------<br>----------- Param:
+2022-06-16 18:11:49 [com.huobi.mercury.support.xxljob.XxlJobLogAspect#doAround]-[40]-[Thread-6] traceId: 13bd1d0f8e7f4a149e9a4b8b5a5badd8590
+2022-06-16 18:11:50 [com.xxl.job.core.thread.JobThread#run]-[176]-[Thread-6] <br>----------- xxl-job job execute end(finish) -----------<br>----------- Result: handleCode=200, handleMsg = null
+2022-06-16 18:11:50 [com.xxl.job.core.thread.TriggerCallbackThread#callbackLog]-[197]-[xxl-job, executor TriggerCallbackThread] <br>----------- xxl-job job callback finish.

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.neptune.hermes.mgt.mapper.LoanRecordMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_user_addr as userAddr
+        ,f_chain as chain
+        ,f_project_code as projectCode
+        ,f_trx_hash as trxHash
+        ,f_type as type
+        ,f_func_name as funcName
+        ,f_token0_addr as token0Addr
+        ,f_token0_symbol as token0Symbol
+        ,f_token0_amount as token0Amount
+        ,f_token0_price as token0Price
+        ,f_token1_addr as token1Addr
+        ,f_token1_symbol as token1Symbol
+        ,f_token1_amount as token1Amount
+        ,f_token1_price as token1Price
+        ,f_sub_index as subIndex
+        ,f_eth_gas_fee as ethGasFee
+        ,f_usd_gas_fee as usdGasFee
+        ,f_time_at as timeAt
+        ,f_create_time as createTime
+        ,f_modifier as modifier
+        ,f_modifier_name as modifierName
+        ,f_modified_time as modifiedTime
+        ,f_to_address as toAddress
+    </sql>
+
+</mapper>

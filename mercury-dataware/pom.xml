@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <parent>
+        <groupId>com.huobi.mercury.support</groupId>
+        <artifactId>mercury-boot-starter-parent</artifactId>
+        <version>1.0.4-SNAPSHOT</version>
+    </parent>
+
+    <groupId>com.huobi.mercury</groupId>
+    <artifactId>mercury-dataware</artifactId>
+    <version>1.0.5-SNAPSHOT</version>
+    <packaging>pom</packaging>
+
+    <properties>
+        <mercury-account-api.version>1.0.0</mercury-account-api.version>
+        <mercury-risk-api.version>0.0.2-SNAPSHOT</mercury-risk-api.version>
+
+        <huobi-crypto.version>1.30</huobi-crypto.version>
+    </properties>
+
+    <modules>
+        <module>mercury-dataware-api</module>
+        <module>mercury-dataware-server</module>
+    </modules>
+</project>

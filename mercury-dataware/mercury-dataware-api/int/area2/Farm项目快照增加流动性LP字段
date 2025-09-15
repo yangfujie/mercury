@@ -1,0 +1,1 @@
+ALTER TABLE t_snapshot_pool ADD f_pair_amount DECIMAL(36,18) DEFAULT 0 NULL COMMENT 'LP数量', ADD f_pair_decimail INT DEFAULT 0 NULL COMMENT 'LP 精度', ADD f_pair_tvl DECIMAL(36,18) DEFAULT 0  NULL COMMENT 'LP TVL', ADD f_pair_info json  NULL COMMENT '流动性LP 详情';

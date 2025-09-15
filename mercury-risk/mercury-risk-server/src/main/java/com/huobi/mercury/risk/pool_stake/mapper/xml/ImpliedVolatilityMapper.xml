@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.mercury.risk.pool_stake.mapper.ImpliedVolatilityMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_anchor_token_symbol as anchorTokenSymbol
+        ,f_anchor_token_chain as anchorTokenChain
+        ,f_anchor_token_address as anchorTokenAddress
+        ,f_days as days
+        ,f_thresholds as thresholds
+        ,f_ratio as ratio
+        ,f_min_balance as minBalance
+        ,f_status as status
+        ,f_run_status as runStatus
+        ,f_task_num as taskNum
+        ,f_creator_id as creatorId
+        ,f_creator_name as creatorName
+        ,f_created_time as createdTime
+        ,f_modifier_id as modifierId
+        ,f_modifier_name as modifierName
+        ,f_modified_time as modifiedTime
+    </sql>
+
+</mapper>

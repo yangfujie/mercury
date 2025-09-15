@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.huobi.mercury.risk.quantize.mapper.ExchangeTokenMapper">
+
+    <!-- 通用查询结果列 -->
+    <sql id="Base_Column_List">
+        f_id as id
+        ,f_exchange_name as exchangeName
+        ,f_exchange_type as exchangeType
+        ,f_exchange_uid as exchangeUid
+        ,f_exchange_id as exchangeId
+        ,f_lp as lp
+        ,f_is_deleted as isDeleted
+        ,f_creator_id as creatorId
+        ,f_creator_name as creatorName
+        ,f_creator_time as creatorTime
+        ,f_modifier_id as modifierId
+        ,f_modifier_name as modifierName
+        ,f_modifier_time as modifierTime
+    </sql>
+
+    <resultMap id="findLpExchangePageResult" type="com.huobi.mercury.risk.quantize.vo.LpExchangeVo">
+        <id property="exchangeTokenId" column="exchangeTokenId"/>
+        <result column="exchangeName" property="exchangeName"/>
+        <result column="exchangeId" property="exchangeId"/>
+        <result column="exchangeUid" property="exchangeUid"/>
+        <result column="token0" property="token0"/>
+        <result column="token0Price" property="token0Price"/>
+        <result column="token1" property="token1"/>
+        <result column="token1Price" property="token1Price"/>
+        <result column="lpName" property="lpName"/>
+        <result column="lpPrice" property="lpPrice"/>
+        <result column="chain" property="chain"/>
+        <result column="projectName" property="projectName"/>
+        <result column="currentLpAmount" property="currentLpAmount"/>
+        <result column="currentToken0Amount" property="currentToken0Amount"/>
+        <result column="currentToken1Amount" property="currentToken1Amount"/>
+        <result column="initialToken0Amount" property="initialToken0Amount"/>
+        <result column="initialToken1Amount" property="initialToken1Amount"/>
+        <result column="lostToken0Amount" property="lostToken0Amount"/>
+        <result column="lostToken1Amount" property="lostToken1Amount"/>
+        <result column="modifierTime" property="modifierTime"/>
+    </resultMap>
+
+    <select id="findLpExchangePage" resultType="com.huobi.mercury.risk.quantize.vo.LpExchangeVo">
+
+        SELECT
+        t0.f_id AS exchangeTokenId,
+        t0.f_exchange_name AS exchangeName,
+        t0.f_exchange_uid AS exchangeUid,
+        t0.f_exchange_id AS exchangeId,
+        t0.f_token0 AS token0,
+        SUM(t1.token0_price) AS token0Price,
+        t0.f_token1 AS token1,
+        SUM(t1.token1_price) AS token1Price,
+        t0.f_lp AS lpName,
+        SUM(t1.lp_price) AS lpPrice,
+        t0.f_modifier_time AS modifierTime,
+        t0.f_chain AS chain,
+        t0.f_project_code AS projectName,
+        SUM(t1.f_lp_current_amount) AS currentLpAmount,
+        SUM(t1.token0_current_estimate_amount) AS currentToken0Amount,
+        SUM(t1.token1_current_estimate_amount) AS currentToken1Amount,
+        SUM(t1.token0_initial_amount) AS initialToken0Amount,
+        SUM(t1.token1_initial_amount) AS initialToken1Amount,
+        SUM(t1.token0_current_lose_amount) AS lostToken0Amount,
+        SUM(t1.token1_current_lose_amount) AS lostToken1Amount,
+        t1.id
+        FROM
+        t_exchange_token t0
+        LEFT JOIN (
+        SELECT
+        t1.f_id as id,
+        t1.f_lp_name AS f_lp_name,
+        t1.f_current_usd_value as lp_price,
+        t1.f_project_code AS project_name,
+        t1.f_chain AS f_chain,
+        t1.f_lp_current_amount AS f_lp_current_amount,
+        t2.f_token_symbol AS token0_symbol,
+        t2.f_current_usd_value as token0_price,
+        t3.f_token_symbol AS token1_symbol,
+        t3.f_current_usd_value as token1_price,
+        t2.f_current_estimate_amount AS token0_current_estimate_amount,
+        t3.f_current_estimate_amount AS token1_current_estimate_amount,
+        t2.f_initial_amount AS token0_initial_amount,
+        t3.f_initial_amount AS token1_initial_amount,
+        t2.f_current_lose_amount AS token0_current_lose_amount,
+        t3.f_current_lose_amount AS token1_current_lose_amount
+        FROM
+        t_lp_aggregate t1
+        LEFT JOIN t_lp_aggregate_token t2 ON t1.f_id = t2.f_lp_aggregate_id and t2.f_token_name = 'token0'
+        LEFT JOIN t_lp_aggregate_token t3 ON t1.f_id = t3.f_lp_aggregate_id and t3.f_token_name = 'token1'
+        ) t1
+        ON t1.f_lp_name = t0.f_lp and t0.f_chain = t1.f_chain
+
+        <where>
+            <trim prefixOverrides="and">
+                <if test="vo.chain != null">
+                    and t0.f_chain = #{vo.chain}
+                </if>
+                <if test="vo.projectName != null">
+                    and t0.f_project_code = #{vo.projectName}
+                </if>
+                <if test="vo.exchangeName != null">
+                    and t0.f_exchange_name = #{vo.exchangeName}
+                </if>
+                <if test="vo.lpName != null">
+                    and t0.f_lp = #{vo.lpName}
+                </if>
+            </trim>
+        </where>
+        GROUP BY t0.f_lp, t0.f_chain, t0.f_project_code, t0.f_exchange_id
+        order by t0.f_modifier_time desc
+    </select>
+
+    <select id="findAllLpExchangePage" resultType="com.huobi.mercury.risk.quantize.vo.LpExchangeVo">
+        select
+            t1.id,
+            t1.f_type as lpType,
+            t1.f_chain AS chain,
+            t1.project_name AS projectName,
+            t1.contract_address as contractAddress,
+            t1.f_lp_name AS lpName,
+            t1.f_lp_addr as lpAddr,
+            t1.lp_price AS lpPrice,
+            t0.f_id AS exchangeTokenId,
+            t0.f_exchange_name AS exchangeName,
+            t0.f_exchange_uid AS exchangeUid,
+            t0.f_exchange_id AS exchangeId,
+            t0.f_token0 as exchangeToken0,
+            t0.f_token1 as exchangeToken1,
+            t1.token0_symbol AS token0,
+            t1.token0_price AS token0Price,
+            t1.token1_symbol AS token1,
+            t1.token1_price AS token1Price,
+            t0.f_modifier_time AS modifierTime,
+            t1.f_lp_current_amount AS currentLpAmount,
+            t1.token0_current_estimate_amount AS currentToken0Amount,
+            t1.token1_current_estimate_amount AS currentToken1Amount,
+            t1.token0_initial_amount AS initialToken0Amount,
+            t1.token1_initial_amount AS initialToken1Amount,
+            t1.token0_current_lose_amount AS lostToken0Amount,
+            t1.token1_current_lose_amount AS lostToken1Amount,
+            t1.lp_modify_time
+        from (
+                (
+                    select
+                        null as id,
+                        t1.f_lp_name AS f_lp_name,
+                        t1.f_lp_token_addr as f_lp_addr,
+                        t1.f_current_usd_value as lp_price,
+                        t1.f_project_code AS project_name,
+                        null as contract_address,
+                        t1.f_chain AS f_chain,
+                        sum(t1.f_lp_current_amount) AS f_lp_current_amount,
+                        'auto' as f_type,
+                        t2.f_token_symbol AS token0_symbol,
+                        t2.f_current_usd_value as token0_price,
+                        t3.f_token_symbol AS token1_symbol,
+                        t3.f_current_usd_value as token1_price,
+                        sum(t2.f_initial_amount) AS token0_initial_amount,
+                        sum(t3.f_initial_amount) AS token1_initial_amount,
+                        sum(t2.f_current_estimate_amount) AS token0_current_estimate_amount,
+                        sum(t3.f_current_estimate_amount) AS token1_current_estimate_amount,
+                        sum(t2.f_current_lose_amount) AS token0_current_lose_amount,
+                        sum(t3.f_current_lose_amount) AS token1_current_lose_amount,
+                        null as lp_modify_time
+                    from t_lp_aggregate t1
+                             LEFT JOIN t_lp_aggregate_token t2 ON t1.f_id = t2.f_lp_aggregate_id and t2.f_token_name = 'token0'
+                             LEFT JOIN t_lp_aggregate_token t3 ON t1.f_id = t3.f_lp_aggregate_id and t3.f_token_name = 'token1'
+                    where 1=1
+                    group by
+                        t1.f_chain, f_lp_token_addr
+                    )
+                union all
+                (
+                    select
+                        t1.f_id as id,
+                        t1.f_lp_name AS f_lp_name,
+                        t1.f_lp_address as f_lp_addr,
+                        0.000000000000000000 as lp_price,
+                        t1.f_project_code AS project_name,
+                        t1.f_contract_address as contract_address,
+                        t1.f_chain AS f_chain,
+                        t1.f_lp_amount AS f_lp_current_amount,
+                        'manual' as type,
+                        t2.f_token_symbol AS token0_symbol,
+                        0.000000000000000000 as token0_price,
+                        t3.f_token_symbol AS token1_symbol,
+                        0.000000000000000000 as token1_price,
+                        t2.f_initial_amount AS token0_initial_amount,
+                        t3.f_initial_amount AS token1_initial_amount,
+                        0.000000000000000000 AS token0_current_estimate_amount,
+                        0.000000000000000000 AS token1_current_estimate_amount,
+                        0.000000000000000000 AS token0_current_lose_amount,
+                        0.000000000000000000 AS token1_current_lose_amount,
+                        t1.f_modified_time as lp_modify_time
+                    from t_lp_manual t1
+                             LEFT JOIN t_lp_manual_token t2 ON t1.f_id = t2.f_lp_manual_id and t2.f_token_name = 'token0'
+                             LEFT JOIN t_lp_manual_token t3 ON t1.f_id = t3.f_lp_manual_id and t3.f_token_name = 'token1'
+                    where t1.f_status = 1
+                )
+            )as t1
+                LEFT JOIN t_exchange_token t0
+                          ON
+                          t1.f_lp_name = t0.f_lp
+                          and t0.f_chain = t1.f_chain
+                          and t0.f_lp_token_addr = t1.f_lp_addr
+                          and t0.f_exchange_type = t1.f_type
+                          and t0.f_is_deleted = 0
+        <where>
+            <trim prefixOverrides="and">
+                <if test="vo.chain != null and vo.chain != ''">
+                    and t1.f_chain = #{vo.chain}
+                </if>
+                <if test="vo.projectName != null and vo.projectName != ''">
+                    and t1.project_name = #{vo.projectName}
+                </if>
+                <if test="vo.exchangeName != null and vo.exchangeName != ''">
+                    and t0.f_exchange_name = #{vo.exchangeName}
+                </if>
+                <if test="vo.lpName != null and vo.lpName != ''">
+                    and t1.f_lp_name = #{vo.lpName}
+                </if>
+                <if test="vo.token0 != null and vo.token0.size > 0">
+                    and t0.f_token0 in
+                        <foreach collection="vo.token0" item="item" index="index" open="(" close=")" separator=",">
+                            #{item}
+                        </foreach>
+                </if>
+                <if test="vo.token1 != null and vo.token1.size > 0">
+                    and t0.f_token1 in
+                        <foreach collection="vo.token1" item="item" index="index" open="(" close=")" separator=",">
+                            #{item}
+                        </foreach>
+                </if>
+                <if test="vo.isExchange != null and vo.isExchange == 1">
+                    and t0.f_id is not null
+                </if>
+                <if test="vo.isExchange != null and vo.isExchange == 0">
+                    and t0.f_id is null
+                </if>
+                <if test="vo.lpType != null and vo.lpType != ''">
+                    and t1.f_type = #{vo.lpType}
+                </if>
+                <if test="vo.startModifiedTime != null and vo.startModifiedTime != ''">
+                    and t0.f_modifier_time >= #{vo.startModifiedTime}
+                </if>
+                <if test="vo.endModifiedTime != null and vo.endModifiedTime != ''">
+                    and t0.f_modifier_time &lt;= #{vo.endModifiedTime}
+                </if>
+
+            </trim>
+        </where>
+        order by t0.f_modifier_time desc, t1.lp_modify_time desc, t1.id desc, t1.f_chain desc, t1.project_name desc, t1.f_lp_name desc
+    </select>
+
+</mapper>
